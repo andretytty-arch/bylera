@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080708">
+<meta name="theme-color" content="#090709">
 <title>Валерия Мохнаткина — бренд-менеджер и креативный продюсер</title>
 <meta name="description" content="Валерия Мохнаткина. Портфолио бренд-менеджера Samorodki Jewelry. Арт-дирекшн, ювелирная съёмка, дизайн для маркетплейсов и AI-продакшн.">
 <meta property="og:title" content="Валерия Мохнаткина — портфолио">
@@ -13,77 +13,139 @@
 <meta property="og:url" content="https://bylera.press/">
 <link rel="canonical" href="https://bylera.press/">
 <link rel="icon" href="assets/mark.svg">
-<link rel="preload" href="assets/fonts/bodoni-moda.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/photos/17.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
-<script defer src="portfolio.js?v=2"></script>
+<link rel="preload" href="assets/photos/17.webp" as="image" imagesrcset="assets/small/17.webp 768w, assets/photos/17.webp 1536w" imagesizes="(max-width: 760px) 100vw, 68vw">
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="portfolio.js?v=4"></script>
+<link rel="stylesheet" href="studio.css?v=4">
+<script defer src="studio.js?v=4"></script>
+<script defer src="jewel.js?v=4"></script>
+<meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","url":"https://bylera.press/","name":"Валерия Мохнаткина","alternateName":"Valeria Mokhnatkina","jobTitle":"Бренд-менеджер","knowsAbout":["Арт-дирекшн","Предметная съёмка","AI-продакшн"]}</script>
 </head>
 <body>
-<div id="reading" aria-hidden="true"></div>
+<header class="head">
+<a href="#home" class="logo" lang="en">by Lera</a>
+<div class="controls">
+<div class="langs"><button data-lang="ru" aria-pressed="true" lang="ru" aria-label="Русский">RU</button><span>/</span><button data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
+<button id="hamb" aria-label="Меню" data-label="Menu" aria-expanded="false" aria-controls="nav"><span data-en="Menu">Меню</span><i></i></button>
+</div>
+<nav id="nav" inert>
+<div class="menu-links">
+<a href="#work" data-en="Work">Работы</a>
+<a href="#lab">AI Lab</a>
+<a href="#studies" data-en="Studies of light">Этюды света</a>
+<a href="#titles" data-en="About">Обо мне</a>
+<a href="#contact" data-en="Contact">Контакты</a>
+</div>
+<div class="menu-foot"><a href="mailto:weekend2@ya.ru">weekend2@ya.ru</a><button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg><span data-en="Sound">Звук</span><b></b></button></div>
+</nav>
+</header>
 <main id="main">
 <section id="home" class="hero">
 <div class="scene" aria-hidden="true">
-<div class="slide garnet active"><div class="lens"><img src="assets/photos/17.webp" alt="" fetchpriority="high"></div></div>
-<div class="slide emerald"><div class="lens"><img src="assets/photos/12.webp" alt=""></div></div>
-<div class="slide water"><div class="lens"><img src="assets/photos/03.webp" alt=""></div></div>
-<div class="slide chain"><div class="lens"><img src="assets/photos/08.webp" alt=""></div></div>
+ <div class="lens">
+  <img srcset="assets/small/17.webp 768w, assets/photos/17.webp 1536w" sizes="(max-width: 760px) 100vw, 68vw" src="assets/photos/17.webp" alt="" fetchpriority="high">
+  <div class="silk"></div>
+ </div>
 </div>
-<header class="head">
-<a href="#home" class="logo" lang="en">by Lera</a>
-<nav id="nav">
-<a href="#work" data-en="Projects">Проекты</a><a href="#lab">AI Lab</a><a href="#about" data-en="About">Обо мне</a><a href="#contact" data-en="Contact">Контакты</a>
-</nav>
-<div class="controls"><div class="langs"><button data-lang="ru" aria-pressed="true">RU</button><span>/</span><button data-lang="en" aria-pressed="false">EN</button></div>
-<button id="hamb" aria-label="Меню" data-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div>
-</header>
-<div class="headline">
-<p class="label" data-en="Brand manager  /  Art direction">Бренд-менеджер  /  Арт-дирекшн</p>
-<h1 aria-label="Valeria Mokhnatkina"><span class="name" aria-hidden="true">VALERIA</span> <span class="surname" aria-hidden="true">MOKHNATKINA</span></h1>
-<a class="pill" href="#work"><span data-en="Explore work">Смотреть работы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></a>
-</div>
-<div class="reel">
-<div class="progress"><div></div></div>
-<div class="reelrow">
-<a id="now" href="#garnet"><small>Samorodki Jewelry</small><span><b id="caption">Гранатовый цвет</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a>
-<div class="deck">
-<div class="mini">
-<button aria-pressed="true" data-slide="0"><img src="assets/photos/17.webp" alt="Гранатовый цвет" data-alt="Garnet in Bloom"></button>
-<button aria-pressed="false" data-slide="1"><img src="assets/photos/12.webp" alt="Зелёный свет" data-alt="Green Light"></button>
-<button aria-pressed="false" data-slide="2"><img src="assets/photos/03.webp" alt="Состояния воды" data-alt="States of Water"></button>
-<button aria-pressed="false" data-slide="3"><img src="assets/photos/08.webp" alt="Золотые звенья" data-alt="Golden Links"></button>
-</div>
-<div class="transport"><span id="number">01</span><i></i>04<button id="play" aria-label="Пауза"></button></div>
-</div></div></div>
+<div class="headline"><h1 aria-label="Valeria Mokhnatkina" lang="en"><span class="name" aria-hidden="true">VALERIA</span><span class="surname" aria-hidden="true">MOKHNATKINA</span></h1></div>
+<a class="below" href="#work" aria-label="Смотреть работы" data-label="View work"><svg viewBox="0 0 32 52" aria-hidden="true"><path d="M16 1v48M5 38l11 11 11-11"/></svg></a>
 </section>
 <section id="work" class="paper wrap">
-<div class="heading"><div><span class="label">Samorodki Jewelry</span><h2 data-en="Selected projects">Избранные проекты</h2></div><div class="view">
-<button data-mode="features" aria-pressed="true" data-en="Projects">Проекты</button>
-<button data-mode="all" aria-pressed="false" data-en="All images">Все кадры</button>
-</div></div>
-<div id="projects"></div>
-<div id="all" hidden><div id="filters"></div><div class="gallery" id="tiles"></div></div>
+ <div class="heading">
+ <div><span class="label">Samorodki Jewelry</span><h2 data-en="Work">Работы</h2></div>
+ <div id="filters" role="group" aria-label="Фильтр по фотографиям" data-label="Filter photographs"></div>
+ </div>
+ <div class="gallery" id="tiles"></div>
 </section>
-<section id="lab" class="wrap">
-<div class="compare">
-<div class="split">
-<img id="result" src="assets/photos/03.webp" loading="lazy" alt="">
-<img class="base" src="assets/photos/05.webp" loading="lazy" alt="">
-<span class="divider"><i><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></i></span>
-<input id="range" type="range" min="0" max="100" value="44" aria-label="Сравнить варианты" data-label="Compare images">
-</div>
-<div class="comparelabels"><span data-en="Catalogue">Каталог</span><span id="outlabel"></span></div>
-</div>
-<div class="labcopy">
-<span class="label" data-en="AI production">AI-продакшн</span><h2>AI <em>Lab</em></h2>
-<p data-en="I use GPT Image and Nano Banana to test a scene, lighting and composition against a product reference. I check the result against the original, down to the number of stones, setting and scale.">С помощью GPT Image и Nano Banana проверяю, как украшение выглядит при разном свете и в разных декорациях. Каждую версию сверяю с исходным фото. Проверяю число камней, форму креплений и пропорции.</p>
-<p class="muted" data-en="Compare one pair of earrings in three settings. Pick a scene and move the divider.">Выберите сцену и передвиньте разделитель на фото.</p>
-<div class="switch"><button data-scene="3" aria-pressed="true" data-en="Water">Вода</button><button data-scene="7" aria-pressed="false" data-en="Ice">Лёд</button><button data-scene="4" aria-pressed="false" data-en="On model">На модели</button></div>
-<p id="sceneNote" aria-live="polite"></p>
-<details><summary data-en="How I work with AI">Как я работаю с нейросетями</summary>
-<p data-en="I build a moodboard in Midjourney and Recraft. In GPT Image, I vary framing and light. In Nano Banana, I combine product and model references to see how the piece sits.">Собираю мудборд в Midjourney и Recraft. В GPT Image меняю ракурс и освещение. В Nano Banana соединяю референсы модели и украшения, чтобы оценить посадку.</p>
-<p data-en="For a topaz shot I might ask for uneven ice melt and a hint of water over just one stone. I check the facets and skin texture, then refine reflections and colour in Photoshop or Pixelmator Pro.">Для кадра с топазами могу задать неравномерное таяние льда, чтобы вода чуть прикрыла один камень. Проверяю огранку и текстуру кожи, дорабатываю отражения и цвет в Photoshop или Pixelmator Pro.</p></details>
+<section id="lab" aria-labelledby="labTitle">
+<div class="pinned">
+ <div class="waterlight" aria-hidden="true"></div>
+ <div class="lab-header"><span>AI Lab</span><span data-en="Process demonstration">Демонстрация процесса</span></div>
+ <div class="introLab">
+ <h2 id="labTitle" data-en="From prompt to retouch">От запроса до ретуши</h2>
+ <p data-en="How I work on a photograph in ChatGPT and Photoshop">Как я работаю с кадром в ChatGPT и Photoshop</p>
+ <svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 0v33M5 26l7 7 7-7"/></svg>
+ </div>
+ <div class="board" aria-hidden="true">
+  <div class="chatwindow">
+   <div class="bar"><i class="traffic"></i><b>ChatGPT</b><span>GPT Image</span></div>
+   <div class="hello"><i><svg viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="22" cy="22" rx="8" ry="20" transform="rotate(0 22 22)"/><ellipse cx="22" cy="22" rx="8" ry="20" transform="rotate(30 22 22)"/><ellipse cx="22" cy="22" rx="8" ry="20" transform="rotate(60 22 22)"/><ellipse cx="22" cy="22" rx="8" ry="20" transform="rotate(90 22 22)"/><ellipse cx="22" cy="22" rx="8" ry="20" transform="rotate(120 22 22)"/><ellipse cx="22" cy="22" rx="8" ry="20" transform="rotate(150 22 22)"/></svg></i><div data-en="What shall we create?">Что создадим?</div></div>
+   <div class="feed">
+    <div class="sent"><img src="assets/small/05.webp" alt="" loading="lazy"><span></span></div>
+    <div class="answer-slot"></div>
+    <div class="processing"><b></b><span data-en="Creating image…">Создаю изображение…</span></div>
+   </div>
+   <div class="compose">
+    <div class="attach"><img src="assets/small/05.webp" alt="" loading="lazy"><span>topaz.jpg</span></div>
+    <div class="field"><span></span><i></i></div>
+    <div class="tools">
+     <svg id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+     <svg id="send" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg>
+    </div>
+   </div>
+  </div>
+  <div class="editor">
+   <div class="bar"><b>Ps</b><span>Adobe Photoshop</span><small>topaz.psd</small></div>
+   <div class="ps-tools">
+    <svg viewBox="0 0 24 24"><path d="M4 3l5 16 2-7 8-3zM12 12l7 8"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" stroke-dasharray="3 2"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M2 5h16v17M5 2v16h17"/></svg>
+    <svg class="selected" viewBox="0 0 24 24"><path d="M8 14C20 -2 25 1 11 17zM8 14C3 13 5 19 2 20q9 2 9-3"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M2 5h20M12 5v15M7 20h10"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>
+    <i></i>
+   </div>
+   <div class="artboard"><div class="ps-slot"></div></div>
+   <div class="layers">
+    <small data-en="Layers">Слои</small>
+    <div class="layer"><span data-en="Highlights">Блики</span></div>
+    <div class="layer"><span data-en="Colour balance">Баланс цвета</span></div>
+    <div class="layer"><span data-en="Gold / Mask">Золото / Маска</span></div>
+    <div class="layer"><span data-en="Setting">Оправа</span></div>
+    <div class="layer"><span>GPT Image</span></div>
+   </div>
+  </div>
+  <div class="develop">
+   <div class="film-photo">
+    <img class="draft" src="assets/small/02.webp" alt="" loading="lazy">
+    <div class="tone"><img src="assets/photos/03.webp" alt="" loading="lazy"></div>
+    <img class="polished" src="assets/photos/03.webp" alt="" loading="lazy">
+    <div class="sheen"></div>
+    <div class="brush"></div>
+   </div>
+  </div>
+  <div class="arrow-cursor"><svg viewBox="0 0 24 28"><path d="M2 2v22l6-6 4 8 5-2-4-8 8-1Z"/></svg></div>
+ </div>
+ <div class="stage-note" aria-hidden="true"><div id="caption"></div><div class="thinbar"><i></i></div></div>
+ <div class="transcript">
+  <figure><img src="assets/small/05.webp" alt="" loading="lazy"><figcaption data-en="I attach the catalogue shot and ask GPT Image to place the earrings on a graphite background with a narrow beam of light.">В ChatGPT прикрепляю фото из каталога. Прошу GPT Image показать серьги на графитовом фоне в узком луче света.</figcaption></figure>
+  <figure><img src="assets/small/02.webp" alt="" loading="lazy"><figcaption data-en="Once I have a first draft, I ask for clear water instead, keeping the square cut of the topaz.">Получив первый вариант, прошу уложить серьги в прозрачную воду и сохранить квадратную огранку топазов.</figcaption></figure>
+  <figure><img src="assets/small/03.webp" alt="" loading="lazy"><figcaption data-en="I check the setting against the reference and refine the metal, colour and highlights on separate layers in Photoshop.">Сверяю оправу с оригиналом, в Photoshop на отдельных слоях дорабатываю металл, цвет камня и блики.</figcaption></figure>
+ </div>
 </div>
 </section>
+<section id="studies">
+<div class="edHead">
+<div><span class="label" data-en="AI studies   /   12 frames">AI-этюды   /   12 кадров</span><h2 data-en="Studies of light">Этюды света</h2></div>
+<p data-en="These 12 AI images were created for this website. I use GPT Image to explore lighting and composition and Nano Banana to combine references. I refine the colour, edges and reflections in Photoshop.">Эти 12 кадров созданы с ИИ специально для сайта. В работе я использую GPT Image для поиска света и ракурса, а Nano Banana для совмещения референсов. В Photoshop довожу цвет, контуры оправы и отражения.</p>
+</div>
+<div class="filmstrip">
+<div class="film-stage">
+<div class="turntable" aria-label="Этюды света" data-label="Studies of light"></div>
+<div class="dial"><span id="edition">Rubis</span><span class="filmline"><i></i></span><span id="filmcount">01 / 03</span></div>
+</div></div></section>
+<section id="titles"><div class="screen">
+<img loading="lazy" src="assets/cinema.webp" alt="">
+<div class="titles-roles" aria-hidden="true">
+ <i data-en="Creative direction">Арт-дирекшн</i>
+ <i data-en="Photography">Фотография</i>
+ <i data-en="Artificial intelligence">Искусственный интеллект</i>
+</div>
+<div class="credit"><span class="label" data-en="About   /   Creative producer">Обо мне   /   Креативный продюсер</span>
+<div>VALERIA</div><small>MOKHNATKINA</small>
+<svg class="signature" viewBox="0 0 280 100" aria-hidden="true"><path pathLength="1" d="M4 49 Q37 22 48 38 C58 50 20 114 61 64 C116 -4 141 -19 119 16 Q87 58 55 70 M91 57 C73 74 93 68 102 53 Q89 76 111 57 C165 6 146 4 120 40 C88 90 140 57 134 51 C130 46 117 68 134 63 Q143 61 151 48 L143 62 Q153 48 163 49 Q158 60 175 51 Q156 75 192 50 C181 42 168 72 183 60 L197 46 Q177 70 231 49 M174 39 l4 -4 M56 90 Q143 67 273 69"/></svg>
+</div><div class="movieNote"><small data-en="AI illustration">AI-иллюстрация</small><a href="#about" data-en="Profile ↓">К профилю ↓</a></div></div></section>
 <section id="about" class="paper wrap">
 <div class="bio">
 <span class="label" data-en="About me   /   Moscow">Обо мне  /  Москва</span>
@@ -91,25 +153,38 @@
 <em data-en="Brand manager">Бренд-менеджер</em>
 <p data-en="I started out as a photographer. Since September 2022, I’ve been developing the visual identity of Samorodki Jewelry, managing the art department and producing campaigns.">Я начинала как фотограф. С сентября 2022 года развиваю визуальный стиль Samorodki Jewelry, координирую работу арт-отдела и продюсирую съёмки.</p>
 <p data-en="I develop the concept, cast models and plan the shots. I oversee retouching and adapt the series for the website, social media, Wildberries and Ozon.">Придумываю концепцию, подбираю моделей и планирую кадры. Контролирую ретушь и адаптирую серию для сайта, соцсетей, Wildberries и Ozon.</p>
-<div class="actions"><button class="pill" id="quick" data-en="Quick profile">Коротко обо мне</button><a class="line cv" href="assets/Valeria-Mokhnatkina-RU.pdf" download data-en="Download CV · PDF">Скачать резюме · PDF</a></div>
+<div class="career">
+<details open><summary data-en="Photography">Фотография</summary><p data-en="I start with the light. I turn the piece until the highlight traces the metal without hiding the setting.">Начинаю со света. Поворачиваю украшение до тех пор, пока блик не очертит металл, сохранив детали закрепки.</p></details>
+<details><summary data-en="Art direction · since 2022">Арт-дирекшн · с 2022</summary><p data-en="At Samorodki Jewelry, I plan a visual language for each series and coordinate the shoot, retouching and layout.">В Samorodki Jewelry задаю палитру и композицию серии, координирую съёмку, ретушь и вёрстку карточек.</p></details>
+<details><summary data-en="AI and retouching">ИИ и ретушь</summary><p data-en="GPT Image and Nano Banana help me explore lighting and sets. In Photoshop and Pixelmator Pro I refine colour, edges and reflections.">В GPT Image и Nano Banana пробую разные декорации и свет. В Photoshop и Pixelmator Pro дорабатываю контуры, цвет и отражения.</p></details>
+</div><div class="actions"><button class="pill" id="quick" data-en="Quick profile">Коротко обо мне</button><a class="line cv" href="assets/Valeria-Mokhnatkina-RU.pdf" download data-en="Download CV · PDF">Скачать резюме · PDF</a><a class="line book" href="assets/ByLera-RU.pdf" download data-en="Portfolio · PDF">Портфолио · PDF</a></div>
 </div>
-<figure><button class="still" data-image="4"><img src="assets/photos/04.webp" alt="Комплект с топазами на модели" data-alt="Model wearing the topaz set" loading="lazy"></button><figcaption data-en="Samorodki Jewelry   /   On-model photography">Samorodki Jewelry   /   Съёмка на модели</figcaption></figure>
+<figure><button class="still" data-image="4"><img srcset="assets/small/04.webp 768w, assets/photos/04.webp 1536w" sizes="(max-width: 760px) 100vw, 68vw" src="assets/photos/04.webp" alt="Комплект с топазами на модели" data-alt="Model wearing the topaz set" loading="lazy"></button><figcaption data-en="Samorodki Jewelry   /   On-model photography">Samorodki Jewelry   /   Съёмка на модели</figcaption></figure>
 </section>
 <footer id="contact" class="wrap">
-<div class="bloom" aria-hidden="true"></div>
+<div class="bloom" aria-hidden="true"><img src="assets/small/12.webp" alt="" loading="lazy"><canvas id="jewel" width="820" height="820"></canvas></div>
 <span class="label" data-en="Contact">Контакты</span>
-<h2 data-en="Let’s work together">Обсудим проект?</h2>
+<h2 data-en="Let’s work together">Поработаем вместе?</h2>
+<button class="pill" id="compose" data-en="Start a brief">Составить бриф</button>
+
 <div class="address"><a href="mailto:weekend2@ya.ru">weekend2@ya.ru</a>
 <button id="copy" aria-label="Скопировать почту" data-label="Copy email"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></button>
 <a href="tel:+79269564883">+7 926 956-48-83</a></div>
 <div id="status" role="status"></div>
 <div class="colophon"><a href="#home" class="logo">by Lera</a><button id="theme" aria-pressed="false">Тёмная тема</button><a href="#home" data-en="Back to top">Наверх</a></div>
-</footer>
+<div hidden id="stats"><p data-en="Allow Yandex Metrica to count visits and photo views?">Разрешить Яндекс Метрике считать посещения сайта и просмотры фотографий?</p><button id="allow" data-en="Allow">Разрешить</button><button id="decline" data-en="Decline">Отказаться</button></div><button id="choices" hidden data-en="Reset analytics preference">Сбросить выбор аналитики</button></footer>
 </main>
-<dialog id="case" aria-labelledby="caseTitle"></dialog>
 <dialog id="viewer" aria-label="Галерея" data-label="Gallery">
 <div class="stage"><div id="track"><img id="frame" alt="" draggable="false"></div></div>
-<div class="vtop"><span id="count"></span><button id="zoom"></button><button class="close" aria-label="Закрыть" data-label="Close"></button></div>
+<div id="compareFrame" hidden>
+<img id="reference" src="assets/small/05.webp" loading="lazy" alt="">
+<span class="divider"><i><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></i></span>
+<div class="comparelabels"><span id="refName"></span><span id="liveName"></span></div>
+<input id="range" type="range" min="0" max="100" aria-label="Сравнить кадры" data-label="Compare frames">
+</div>
+<div class="vtop"><span id="count"></span>
+<button id="compareBtn" aria-pressed="false" data-en="Compare">Сравнить</button>
+<button id="share" aria-label="Поделиться кадром" data-label="Share photo"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H3v12h18V10h-3"/></svg></button><button id="zoom"></button><button class="close" aria-label="Закрыть" data-label="Close"></button></div>
 <div class="vbottom"><button id="prev" data-en="Previous">Назад</button><span id="desc"></span><button id="next" data-en="Next">Далее</button></div>
 </dialog>
 <dialog id="summary" class="paper" aria-labelledby="shortTitle">
@@ -125,4 +200,12 @@
 </dl>
 <a class="pill cv" href="assets/Valeria-Mokhnatkina-RU.pdf" download data-en="Download CV · PDF">Скачать резюме · PDF</a>
 </dialog>
-</body></html>
+<dialog id="brief" class="paper" aria-labelledby="briefHeading">
+<button class="close" aria-label="Закрыть" data-label="Close"></button><h2 id="briefHeading" data-en="Let’s work together">Поработаем вместе?</h2>
+<form>
+<label><span data-en="Area">Направление</span><select><option data-en="Art direction">Арт-дирекшн</option><option data-en="Product photography">Предметная съёмка</option><option data-en="AI visuals">AI-визуализация</option><option data-en="Product cards">Карточки товаров</option><option data-en="Job offer">Предложение работы</option></select></label>
+<label><span data-en="Name or company">Имя или компания</span><input required maxlength="90" autocomplete="organization"></label>
+<label><span data-en="Scope, timing and contact details">Задача, сроки и как с вами связаться</span><textarea rows="4" required maxlength="900"></textarea></label>
+<p data-en="This opens a draft in your email app. You send it yourself.">Черновик откроется в вашей почте. Отправку вы подтверждаете сами.</p>
+<div class="actions"><button class="pill" data-en="Open email">Открыть почту</button><button class="line" type="button" data-en="Copy brief">Скопировать бриф</button></div>
+<output role="status"></output></form></dialog></body></html>

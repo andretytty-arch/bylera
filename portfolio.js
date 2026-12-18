@@ -2,6 +2,7 @@
 // All paths are relative so the portfolio can run locally and in a GitHub Pages subfolder.
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const file=n=>'assets/photos/'+String(n).padStart(2,'0')+'.webp';
+const thumb=n=>n>20?file(n):file(n).replace('assets/photos/','assets/small/');
 const photos=[
  null,
  ['Топазы на белой керамике','Topaz on white ceramic'],
@@ -25,28 +26,27 @@ const photos=[
  ['Гранаты на светлом камне','Garnets on pale stone'],
  ['Гранаты в направленном свете','Garnets under a spotlight']
 ];
-const stories=[
- {id:'garnet',name:['Гранатовый цвет','Garnet in Bloom'],tag:['Арт-дирекшн · Дизайн карточек','Art direction · Product cards'],ids:[17,18,19,20,15,16],
- idea:['Мне хотелось передать глубину красного камня. Для главного кадра я выбрала бордовую каллу. Изгиб лепестка повторяет форму подвески, а на его матовой поверхности особенно хорошо видны блики на гранях.','I wanted to capture the depth of the red stone. For the opening frame I chose a burgundy calla lily. Its curve echoes the drop, and the matte petal makes the facets stand out.'],
- detail:['Для обложки оставила место под название вверху слева. Пробу серебра вынесла вправо, чтобы надписи не перекрывали серьги. На следующих кадрах можно рассмотреть застёжку и закрепку камня.','I kept the upper left clear for the title and placed the silver fineness to the right, clear of the earrings. The following frames show the clasp and the prongs up close.']},
- {id:'emerald',name:['Зелёный свет','Green Light'],tag:['Арт-дирекшн · Предметная съёмка','Art direction · Still life'],ids:[11,10,12,13,14],
- idea:['Как показать одно кольцо и в вечернем, и в повседневном образе? Я оставила в центре внимания цвет камня и построила серию на смене света.','How can one ring feel right for both evening and everyday wear? I kept the colour of the stone central and varied the light around it.'],
- detail:['На тёмном стекле узкий луч очерчивает тонкую шинку. В светлых кадрах изгиб каллы и лепестки розы повторяют форму кольца, а зелёный стебель поддерживает оттенок камня.','On dark glass, a narrow beam traces the slender band. In the lighter images, the curves of the calla lily and rose petals echo the ring, while the green stem picks up the colour of the stone.']},
- {id:'topaz',name:['Состояния воды','States of Water'],tag:['AI-визуализация · Съёмка на модели','AI imagery · On-model photography'],ids:[3,7,4,5,1,2,6],
- idea:['Для серёг с голубыми топазами я выбрала два состояния воды. На льду видна геометрия огранки, а подвижные блики на воде подхватывают цвет камней.','I chose two states of water for a pair of blue topaz earrings. Ice echoes the geometry of the cut, while shifting reflections on water pick up the colour of the stones.'],
- detail:['В карточке товара у каждого кадра своя задача. На белом фоне можно рассмотреть оправу сбоку. На модели видны размер серьги и то, как она сочетается с кольцом.','Each frame answers a different question on the product page. The white background reveals the setting in profile. The on-model view shows the scale of the earring and how it pairs with the ring.']},
- {id:'links',name:['Золотые звенья','Golden Links'],tag:['Дизайн карточек · Маркетплейсы','Product page design · Marketplaces'],ids:[9,8],
- idea:['Как устроена маленькая серьга с цепочкой? Для карточки товара я разделила рассказ на два кадра и выбрала для каждого свой фон.','How does a tiny chain earring work? I split the story across two frames, choosing a different background for each.'],
- detail:['На светлой ткани хорошо виден путь цепочки от кольца к застёжке. На чёрном стекле контраст подчёркивает рельеф плетения и блики на металле.','Against pale fabric you can follow the chain from the hoop to the fastening. On black glass, contrast brings out the twisted surface and highlights on the metal.']}
+photos.push(...[
+['Вишня и золото','Cherries and gold'],['Серьга с гранатом на модели','Garnet earring on a model'],['Кольцо на антуриуме','Ring on an anthurium'],['Бархат','Velvet'],
+['Серебро на льду','Silver on ice'],['Преломление','Refraction'],['Подвеска-капля','Drop pendant'],['Жидкий металл','Liquid metal'],
+['Скульптура','Sculpture'],['Жемчуг и камень','Pearls on stone'],['Роса','Dew'],['Невесомость','Weightless']
+].map(pair=>pair.map(v=>v+' · AI')));
+// Pictures open directly. Existing inbound links still lead to the relevant photograph.
+const favourites=[3,4,12,17,1,11];
+const inventory=[3,4,12,17,1,11,20,13,2,19,10,5,14,6,18,8,7,15,9,16];
+const groups=[
+ ['Избранное','Selection',favourites],['Все кадры','All photos',inventory],
+ ['Предметная съёмка','Still life',[3,12,17,1,11,20,13,2,19,10,5,14,6]],['Карточки товаров','Product cards',[18,15,16,8,9,7]]
 ];
-const groups=[['Все','All',stories.flatMap(s=>s.ids)],['Предметная съёмка','Still life',[17,20,19,11,12,13,10,14,1,2,5,6]],['На модели','On model',[4]],['AI-сцены','AI scenes',[3,7]],['Карточки','Product cards',[18,15,16,9,8,7]]];
+const legacy={garnet:17,topaz:3,emerald:11,links:9};
+const editions=Array.from({length:12},(_,i)=>21+i);
 const get=k=>{try{return localStorage.getItem('vm-'+k)}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem('vm-'+k,v)}catch{}};
-let en=get('lang')==='en',dark=get('theme')==='dark',group=0,slide=0,scene=3;
+let en=get('lang')==='en',dark=get('theme')==='dark',group=0;
 const t=(ru,english)=>en?english:ru, tr=a=>a[+en];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let playing=!reduced.matches, timer;
-const hero=$('.hero'), project=$('#case'), viewer=$('#viewer'), summary=$('#summary');
+
+const hero=$('.hero'), viewer=$('#viewer'), summary=$('#summary');
 const press=(s,active)=>$$(s).forEach(b=>b.setAttribute('aria-pressed',String(b===active)));
 function applyTheme(){
  document.documentElement.classList.toggle('dark',dark);
@@ -63,89 +63,44 @@ const two=n=>String(n).padStart(2,'0');
 function animateIn(el, delay=0){
  if(!reduced.matches) el.animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:660,delay,fill:'backwards',easing:ease})
 }
-function updateCaption(){
- const s=stories[slide];
- $('#now').href='#'+s.id;
- $('#caption').textContent=tr(s.name);
- $('#number').textContent=two(slide+1);
-}
-const duration=9500;
-let remaining=duration, started=null;
-function schedule(){
- if(started!==null){
-  remaining=Math.max(0,remaining-(performance.now()-started));
-  started=null;
- }
- clearTimeout(timer);
- const run=playing&&!document.hidden&&!$('dialog[open]')&&!$('.head.open')&&hero.getBoundingClientRect().bottom>0;
- hero.classList.toggle('paused',!run);
- if(run){
-  started=performance.now();
-  timer=setTimeout(()=>changeSlide(slide+1), remaining);
- }
-}
-function changeSlide(n){
- if(n===slide){schedule();return}
- const dir=n<slide?-1:1,old=$('.slide.active');
- slide=(n+stories.length)%stories.length;
- const next=$$('.slide')[slide];
- $$('.slide').forEach(e=>{
-  e.getAnimations().forEach(a=>a.cancel());
-  e.querySelector('.lens').getAnimations().filter(a=>!('transitionProperty' in a)).forEach(a=>a.cancel());
-  e.classList.toggle('active',e===next);
-  e.classList.toggle('leaving',e===old&&next!==old);
- });
- if(!reduced.matches&&next!==old){
-  const opts={duration:1250,easing:'cubic-bezier(.76,0,.16,1)'};
-  next.animate([{clipPath:dir>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)',transform:'scale(1.09)'},{clipPath:'inset(0 0 0 0)',transform:'scale(1)'}],opts)
-    .onfinish=()=>old.classList.remove('leaving');
-  old.querySelector('.lens').animate([{transform:'translateX(0)'},{transform:'translateX('+(-dir*6)+'%)'}],opts);
-  animateIn($('#caption'),250);animateIn($('#number'),250);
- }else old.classList.remove('leaving');
- press('[data-slide]',$$('[data-slide]')[slide]);
- $('.progress div').style.transform='translateX('+100*slide+'%)';
- started=null;remaining=duration;updateCaption();schedule()
-}
-function paintPlay(){
- const b=$('#play');
- b.setAttribute('aria-label',playing?t('Пауза','Pause'):t('Продолжить показ','Play slides'));
- b.innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
-}
-$('#play').onclick=()=>{playing=!playing;paintPlay();schedule()};
-$$('[data-slide]').forEach(b=>b.onclick=()=>{playing=false;paintPlay();changeSlide(+b.dataset.slide)});
+// One cover. Parallax is limited to the photo, and stops outside the viewport.
+let pending=false,lastY=0;
+const headBar=$('.head');
+function schedule(){hero.classList.toggle('paused',document.hidden||!!$('dialog[open]')||!!$('.head.open')||scrollY>hero.offsetHeight)}
 document.addEventListener('visibilitychange',schedule);
 new IntersectionObserver(schedule).observe(hero);
-let sx,sy;
-hero.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-hero.addEventListener('touchend',e=>{
- const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;
- if(Math.abs(x)>55&&Math.abs(y)<Math.abs(x)*.6&&!$('.head.open'))changeSlide(slide-Math.sign(x));
-},{passive:true});
-const indicator=$('#reading');
-let pending=false;
 function syncScroll(){
  pending=false;
- const scroll=Math.max(scrollY,0),height=hero.offsetHeight;
- indicator.style.transform='scaleX('+scroll/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')';
- const progress=reduced.matches?0:Math.min(1,scroll/height);
- hero.style.setProperty('--pan',progress*height*.19+'px');
- hero.style.setProperty('--float',progress*height*.10+'px');
- hero.style.setProperty('--veil',progress*.7);
+ const sy=Math.max(scrollY,0),height=hero.offsetHeight;
+ if(!headBar.classList.contains('open')&&!$('dialog[open]')){
+  headBar.classList.toggle('floating',sy>70);
+  if(Math.abs(sy-lastY)>5||sy<65){
+   headBar.classList.toggle('away',sy>70&&sy>lastY);
+   lastY=sy
+  }
+ }
+ if(sy<=height*1.25){
+  const progress=reduced.matches?0:Math.min(1,sy/height);
+  hero.style.setProperty('--pan',progress*height*.26+'px');
+  hero.style.setProperty('--zoom',1+progress*progress*.32);
+  hero.style.setProperty('--float',progress*height*.08+'px');
+  hero.style.setProperty('--veil',Math.min(1,progress*1.05));
+ }
 }
 function queueScroll(){if(!pending){pending=true;requestAnimationFrame(syncScroll)}}
 window.addEventListener('scroll',queueScroll,{passive:true});
 window.addEventListener('resize',queueScroll);
 hero.onpointermove=e=>{
  if(e.pointerType!=='mouse'||reduced.matches)return;
- hero.style.setProperty('--px',(e.clientX/innerWidth-.5)*-22+'px');
- hero.style.setProperty('--py',(e.clientY/innerHeight-.5)*-14+'px');
+ hero.style.setProperty('--px',(e.clientX/innerWidth-.5)*-12+'px');
+ hero.style.setProperty('--py',(e.clientY/innerHeight-.5)*-8+'px');
 };
 hero.onpointerleave=()=>{hero.style.setProperty('--px','0px');hero.style.setProperty('--py','0px')};
 const observer=new IntersectionObserver(entries=>{
  for(const {target,isIntersecting} of entries)if(isIntersecting){
   observer.unobserve(target);
   if(!reduced.matches){
-   if(target.matches('.project,.compare,#about figure')){
+   if(target.matches('#tiles .still,#about figure')){
     const photo=target.querySelector('figure')||target;
     photo.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],{duration:1000,easing:'cubic-bezier(.65,0,.12,1)',fill:'backwards',delay:target.offsetLeft>innerWidth/2?100:0});
    }else animateIn(target);
@@ -153,143 +108,44 @@ const observer=new IntersectionObserver(entries=>{
  }
 },{threshold:.04});
 function observeSections(){
- $$('.heading,.project,.labcopy,.compare,.bio,#about figure,footer h2,.address').forEach(e=>observer.observe(e));queueScroll()
+ $$('.heading,.edHead,.bio,#about figure,footer h2,.address').forEach(e=>observer.observe(e));queueScroll()
 }
+const head=$('.head'),nav=$('#nav'),hamb=$('#hamb');
 function menu(on){
- $('.head').classList.toggle('open',on);for(const el of $$('.headline,.reel,main>section:not(.hero),footer')) el.inert=on;$('#hamb').setAttribute('aria-expanded',on);schedule()
+ if(on===head.classList.contains('open'))return;
+ head.classList.toggle('open',on);$('#main').inert=on;
+ nav.inert=!on;hamb.setAttribute('aria-expanded',on);
+ if(on){head.classList.remove('away');nav.querySelector('a').focus({preventScroll:true});window.foley?.('open')}
+ else hamb.focus({preventScroll:true});
+ schedule()
 }
-$('#hamb').onclick=()=>menu(!$('.head.open'));
+hamb.onclick=()=>menu(!head.classList.contains('open'));
 $$('nav a,.head .logo').forEach(a=>a.onclick=()=>menu(false));
-window.addEventListener('resize',()=>{if(innerWidth>760&&$('.head.open'))menu(false)});
+head.addEventListener('focusin',()=>head.classList.remove('away'));
+window.addEventListener('hashchange',()=>menu(false));
 function gallery(ids){
- return ids.map(n=>'<button class="still" data-image="'+n+'"><img loading="lazy" width="768" height="1024" alt="'+tr(photos[n])+'" src="'+file(n)+'"></button>').join('')
+ return ids.map(n=>'<button class="still" data-image="'+n+'"><img loading="lazy" width="768" height="1024" alt="'+tr(photos[n])+'" src="'+thumb(n)+'"></button>').join('')
 }
 function renderGrid(){
- $('#tiles').innerHTML=gallery(groups[group][2]);
+ const area=$('#tiles'),picks=groups[group][2];
+ area.querySelectorAll('.still').forEach(el=>observer.unobserve(el));
+ area.classList.toggle('curated',group===0);
+ area.innerHTML=gallery(picks);
  press('[data-filter]',$$('[data-filter]')[group]);
- $$('#tiles .still').forEach((tile,i)=>animateIn(tile,Math.min(i,7)*48));
- queueScroll()
+ $$('#tiles .still').forEach(el=>observer.observe(el));
+ queueScroll();
 }
 function renderWork(){
- $('#projects').innerHTML=stories.map((s,i)=>`
- <a class="project" href="#${s.id}" data-story="${s.id}">
-  <figure><img loading="lazy" src="${file(s.ids[0])}" alt="${tr(photos[s.ids[0]])}"><img class="alternate" loading="lazy" src="${file([20,12,4,8][i])}" alt="">
-   <span class="serial">${two(i+1)} / 04</span>
-  </figure>
-  <div class="legend"><div><h3>${tr(s.name)}</h3><p>${tr(s.tag)}</p></div>
-   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M4 3h17v17"/></svg>
-  </div>
- </a>`).join('');
  $('#filters').innerHTML=groups.map((a,i)=>'<button data-filter="'+i+'">'+tr(a)+'</button>').join('');
- $$('[data-filter]').forEach(b=>b.onclick=()=>{group=+b.dataset.filter;renderGrid()});
- renderGrid();
- $$('.project').forEach(el=>observer.observe(el));
+ $$('[data-filter]').forEach(b=>b.onclick=()=>{
+  if(group===+b.dataset.filter)return;
+  group=+b.dataset.filter;renderGrid()
+ });
+ renderGrid()
 }
-$$('[data-mode]').forEach(b=>b.onclick=()=>{
- press('[data-mode]',b);$('#projects').hidden=b.dataset.mode==='all';$('#all').hidden=!$('#projects').hidden;
- if($('#projects').hidden)renderGrid();else animateIn($('#projects'));
- queueScroll()
-});
-const briefs={
- 3:['Вода чуть прикрывает серьги. Я оставляю рябь у краёв камней, чтобы блики не скрывали огранку.','The earrings sit just below the surface. I keep the ripples near the edges of the topaz so each facet stays visible.'],
- 7:['Лёд тает неравномерно. Капли на поверхности ловят боковой свет, а контур серёг остаётся чётким.','The ice melts unevenly. Droplets catch the side light while the outline of each earring stays clear.'],
- 4:['На модели важен масштаб. Сверяю длину серьги с мочкой уха и сохраняю естественную текстуру кожи.','Scale matters on a model. I check the drop against the earlobe and preserve the natural texture of the skin.']
-};
-function renderScene(){
- $('#sceneNote').textContent=tr(briefs[scene]);
- animateIn($('#sceneNote'));
- const b=$('[data-scene="'+scene+'"]');
- $('#outlabel').textContent=b.textContent;
- $('#result').src=file(scene);$('#result').alt=tr(photos[scene]);$('.base').alt=tr(photos[5]);
- press('[data-scene]',b);
- const y=scene===7?1.37:1.22;
- $('#result').style.transform='scale('+y+')';
-}
-$$('[data-scene]').forEach(b=>b.onclick=()=>{
- scene=+b.dataset.scene;renderScene();
- $('#range').value=42;$('#range').oninput();
- if(innerWidth<=760) $('.labcopy .switch').scrollIntoView({block:'start'});
- if(!reduced.matches)$('#result').animate([{clipPath:'inset(0 90% 0 0)'},{clipPath:'inset(0)'}],{duration:720,easing:ease});
-});
-$('#range').oninput=()=>$('.split').style.setProperty('--x',$('#range').value+'%');
 $('#quick').onclick=()=>{summary.showModal();schedule()};
 $('#summary .close').onclick=()=>summary.close();
-// A product story built out of real images from the same series.
-let phase=0;
-const phases=[
- [5,'Форма','Shape','Сначала показываю серьгу в профиль, чтобы было видно, как закреплён квадратный камень.','A profile view shows how the square stone sits in its setting.'],
- [4,'Посадка','Fit','На модели можно оценить длину серьги и увидеть, как она выглядит рядом с кольцом.','The model shows the length of the earring and its relationship to the ring.'],
- [3,'Сюжет','Concept','Рябь и блики повторяют рисунок граней. Так появился сюжет для голубых топазов.','Ripples and reflected light echo the facets, setting the scene for blue topaz.'],
- [7,'Карточка','Listing','Для обложки оставляю свободное место над серьгами. Надпись читается даже в миниатюре.','I leave space above the earrings for a short headline that reads at thumbnail size.']
-];
-function phaseChange(n){
- phase=n;
- const p=phases[n],btn=$('.path .still');animateIn(btn);animateIn($('#phaseText'));
- btn.dataset.image=p[0];btn.firstChild.src=file(p[0]);btn.firstChild.alt=tr(photos[p[0]]);
- $('#phaseText').textContent=t(p[3],p[4]);
- press('[data-phase]',$$('[data-phase]')[n]);
-}
-function journey(){
- return '<section class="path"><button class="still"><img alt=""></button><div><h3>'+t('Путь одной пары','One pair, four frames')+'</h3><div class="switch">'+phases.map((p,i)=>'<button data-phase="'+i+'">'+t(p[1],p[2])+'</button>').join('')+'</div><p id="phaseText" aria-live="polite"></p></div></section>'
-}
-function artwork(){
- return `<section class="path artwork">
- <div class="split">
- <img src="${file(18)}" alt="${tr(photos[18])}">
- <img class="base" src="${file(17)}" alt="${tr(photos[17])}">
- <span class="divider">${$('.divider').innerHTML}</span>
- <input type="range" min="0" max="100" value="0" aria-label="${t('Сравнить кадр и обложку','Compare image and cover')}">
- </div>
- <div><span class="label">Samorodki Jewelry</span><h3>${t('От кадра к обложке','From shot to cover')}</h3>
- <p>${t('Потяните за разделитель, чтобы сравнить фотографию и обложку для маркетплейса.','Slide the divider to compare the photograph with the marketplace cover.')}</p>
- <div class="switch"><button data-pos="100">${t('Кадр','Photo')}</button><button data-pos="0">${t('Обложка','Cover')}</button></div>
- </div></section>`
-}
-let closing=null;
-function route(){
- const i=stories.findIndex(s=>'#'+s.id===location.hash),s=stories[i];
- if(viewer.open)viewer.close();
- if(closing){closing.cancel();closing=null}
- if(!s){if(project.open){closeCase();if(location.hash==='#home')window.scrollTo({top:0,behavior:'instant'})}return}
- if(summary.open)summary.close();
- const follow=stories[(i+1)%stories.length];
- const wasOpen=project.open;
- project.innerHTML=`<div class="casebar"><a class="logo" href="#home">by Lera</a><span>Samorodki Jewelry</span><button class="close" aria-label="${t('Закрыть','Close')}"></button></div>
- <div class="casecontent"><div class="caseintro"><div><span class="label">${two(i+1)} &nbsp; / &nbsp; ${tr(s.tag)}</span><h2 id="caseTitle">${tr(s.name)}</h2></div><div><p>${tr(s.idea)}</p><p>${tr(s.detail)}</p></div></div>
- ${s.id==='topaz'?journey():s.id==='garnet'?artwork():''}
- <div class="gallery">${gallery(s.ids)}</div>
- <a class="casefoot" href="#${follow.id}"><img loading="lazy" src="${file(follow.ids[0])}" alt=""><div><span class="label">${t('Следующий проект','Next project')}</span><h3>${tr(follow.name)} ↗</h3></div></a></div>`;
- if(s.id==='topaz'){phaseChange(0);$$('[data-phase]').forEach(b=>b.onclick=()=>phaseChange(+b.dataset.phase))}
- if(s.id==='garnet'){
-  const slider=$('.artwork input');
-  slider.oninput=()=>{slider.parentElement.classList.toggle('edge',+slider.value===0||+slider.value===100);slider.parentElement.style.setProperty('--x',slider.value+'%');press('[data-pos]',$('[data-pos="'+slider.value+'"]'))};
-  slider.oninput();slider.onpointerdown=()=>slider.parentElement.classList.remove('changing');
-  $$('[data-pos]').forEach(b=>b.onclick=()=>{slider.parentElement.classList.add('changing');slider.value=b.dataset.pos;slider.oninput()})
- }
- $('#case .close').onclick=exitProject;
- if(!wasOpen)project.showModal();
- project.scrollTop=0;
- $('#case .close').focus({preventScroll:true});
- if(!reduced.matches){
-  if(!wasOpen)project.animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:680,easing:'cubic-bezier(.65,0,.16,1)'});
-  animateIn($('.caseintro'),wasOpen?0:180);animateIn($('#case .path')||$('#case .gallery'),wasOpen?90:290);
- }
- schedule();
-}
-function closeCase(){
- if(reduced.matches){project.close();return}
- closing=project.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:430,easing:'cubic-bezier(.65,0,.3,1)'});
- closing.onfinish=()=>{project.close();closing=null};
-}
-function exitProject(){
- if(closing)return;
- history.replaceState(null,'',location.pathname+location.search+'#work');
- if($('#work').getBoundingClientRect().top>=innerHeight-5||$('#work').getBoundingClientRect().bottom<0)$('#work').scrollIntoView({behavior:'instant'});
- closeCase()
-}
-project.oncancel=e=>{e.preventDefault();exitProject()};
-window.addEventListener('hashchange',route);
-[summary,viewer,project].forEach(d=>d.addEventListener('close',schedule));
+[summary,viewer].forEach(d=>d.addEventListener('close',schedule));
 let list=[],idx=0,x=0,y=0,zoom=1;
 const stage=$('.stage'),frame=$('#frame');
 function transform(){
@@ -314,7 +170,10 @@ function fly(reverse=false){
 function display(i,first=false){
  const dir=Math.sign(i-idx);
  idx=(i+list.length)%list.length;x=y=0;zoom=1;transform();
- const n=list[idx];frame.src=file(n);frame.alt=tr(photos[n]);$('#desc').textContent=tr(photos[n]);$('#count').textContent=two(idx+1)+' / '+two(list.length);
+ window.foley?.('shutter');
+ const n=list[idx];
+ compare(false);compareBtn.hidden=![3,7,4,17,18].includes(n);
+ window.countVisit?.(n);frame.src=file(n);frame.alt=tr(photos[n]);$('#desc').textContent=tr(photos[n]);$('#count').textContent=two(idx+1)+' / '+two(list.length);
  $('#prev').hidden=$('#next').hidden=list.length===1;
  if(!first&&!reduced.matches){
   track.getAnimations().forEach(a=>a.cancel());
@@ -322,16 +181,54 @@ function display(i,first=false){
  }
  for(const k of [-1,1]){const buf=new Image();buf.src=file(list[(idx+k+list.length)%list.length])}
 }
+// A native range input sits on top of the current photograph, with the same aspect ratio.
+const comparison=$('#compareFrame'),base=$('#reference'),range=$('#range'),compareBtn=$('#compareBtn');
+function fitCompare(){
+ if(comparison.hidden||!viewer.open)return;
+ const h=Math.min(stage.clientHeight,stage.clientWidth*4/3);
+ Object.assign(comparison.style,{width:h*.75+'px',height:h+'px',left:(stage.offsetLeft+stage.clientWidth/2)+'px',top:(stage.offsetTop+stage.clientHeight/2)+'px'});
+}
+new ResizeObserver(()=>{if(viewer.open){fitCompare();transform()}}).observe(stage);
+function compare(on){
+ compareBtn.setAttribute('aria-pressed',on);
+ comparison.hidden=!on;
+ if(on){
+  const n=list[idx],ref=n===17?18:n===18?17:5;
+  base.src=file(ref);base.alt=tr(photos[ref]);
+  $('#refName').textContent=ref===5?t('Каталог','Catalogue'):ref===17?t('Фото','Photo'):t('Карточка','Cover');
+  $('#liveName').textContent=n===18?t('Карточка','Cover'):t('Фото','Photo');
+  fitCompare();range.value=47;range.oninput();zoom=1;x=y=0;transform();
+  $('#zoom').disabled=true;$('#glass').hidden=true;
+  if(!reduced.matches)comparison.animate([{opacity:0},{opacity:1}],{duration:300})
+ }else $('#zoom').disabled=false;
+}
+range.oninput=()=>comparison.style.setProperty('--x',range.value+'%');
+compareBtn.onclick=()=>compare(comparison.hidden);
+viewer.addEventListener('close',()=>compare(false));
+function openPicture(n,from){
+ origin=from||null;
+ list=from?.closest('#tiles')?groups[group][2]:n>20?editions:inventory;
+ if(!viewer.open)viewer.showModal();
+ display(list.indexOf(n),true);fly();schedule();
+}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-image]');if(!b)return;
- list=b.closest('.gallery')?Array.from(b.parentElement.children).map(v=>+v.dataset.image):b.closest('.path')?phases.map(p=>p[0]):[4,3,7,1,2,5,6];
- origin=b;viewer.showModal();display(list.indexOf(+b.dataset.image),true);fly();schedule()
+ openPicture(+b.dataset.image,b);
 });
+function route(){
+ const id=location.hash.slice(1), n=legacy[id]||Number(/^photo-(\d{1,2})$/.exec(id)?.[1]);
+ if(Number.isInteger(n)&&photos[n]){
+  const area=n>20?$('#studies'):$('#work');
+  if(!viewer.open)area.scrollIntoView({behavior:'instant'});
+  openPicture(n,null)
+ }else if(viewer.open)viewer.close()
+}
+window.addEventListener('hashchange',route);
 $('#prev').onclick=()=>display(idx-1);$('#next').onclick=()=>display(idx+1);
 function hideViewer(){
  if(exitAnim)return;
  if(reduced.matches){viewer.close();return}
- if(+origin.dataset.image===list[idx]&&zoom===1)fly(true);
+ if(origin&&+origin.dataset.image===list[idx]&&zoom===1)fly(true);
  exitAnim=viewer.animate([{opacity:1},{opacity:0}],{duration:320,easing:'ease-in'});
  exitAnim.onfinish=()=>{viewer.close();exitAnim=null}
 }
@@ -365,7 +262,7 @@ stage.onpointerup=e=>{
 };
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('.head.open')){menu(false);$('#hamb').focus()}
- if(viewer.open&&['ArrowRight','ArrowLeft'].includes(e.key))display(idx+(e.key==='ArrowRight'?1:-1))
+ if(viewer.open&&e.target!==range&&['ArrowRight','ArrowLeft'].includes(e.key))display(idx+(e.key==='ArrowRight'?1:-1))
 });
 $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText('weekend2@ya.ru');$('#status').textContent=t('Почта скопирована','Email copied')}
@@ -384,9 +281,14 @@ function language(){
  }
  press('[data-lang]',$('[data-lang="'+document.documentElement.lang+'"]'));
  $$('.cv').forEach(a=>a.href='assets/Valeria-Mokhnatkina-'+(en?'EN':'RU')+'.pdf');
- renderWork();renderScene();applyTheme();updateCaption();paintPlay()
+ renderWork();applyTheme();window.onLocale?.()
 }
 $$('[data-lang]').forEach(b=>b.onclick=()=>{en=b.dataset.lang==='en';save('lang',b.dataset.lang);language()});
 language();route();schedule();
+viewer.addEventListener('close',()=>{
+ if(!viewer.open&&(/#photo-/.test(location.hash)||Object.hasOwn(legacy,location.hash.slice(1)))){
+  try{history.replaceState(null,'',location.pathname+location.search+(list===editions?'#studies':'#work'))}catch{}
+ }
+});
 observeSections();
-reduced.addEventListener('change',()=>{playing=!reduced.matches;paintPlay();schedule();syncScroll()});
+reduced.addEventListener('change',()=>{schedule();syncScroll()});
